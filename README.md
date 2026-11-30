@@ -15,12 +15,22 @@ A feature-rich cheat menu for GTA V Single Player, written in C# using ScriptHoo
 ├─────────────────┤
 │ ► Player Options│
 │   Car Spawner   │
+│   Garage        │
 │   Car Customs   │
 │   Vehicle Set.  │
 │   Ramp Spawner  │
 │   Settings      │
 └─────────────────┘
 ```
+
+---
+
+## What's New in v2.0
+
+- 🚗 **Garage** — save up to 5 vehicles and reload them any time, even after restart
+- 📍 **Menu Position Memory** — menu remembers where you were when you closed it
+- ⚡ **Fast Scroll** — hold ↑↓ to scroll through long lists quickly
+- 🔧 Minor fixes and improvements
 
 ---
 
@@ -38,12 +48,20 @@ A feature-rich cheat menu for GTA V Single Player, written in C# using ScriptHoo
 
 ### 🚗 Car Spawner (150+ vehicles)
 - Supercars, Sports, Classic, Muscle
-- Offroad, SUVs, ATVs
+- Offroad, SUVs, ATVs / Quads
 - Motorcycles: Sport, Choppers, Dirt, Mopeds
 - Bicycles
-- Military: Tanks, APC, Khanjali
+- Military: Tanks, APC, Khanjali, Oppressor Mk2
 - Helicopters, Planes / Jets
 - Boats, Submarines
+- Smooth scroll with fast-scroll when holding arrow keys
+
+### 🏠 Garage (NEW in v2.0)
+- **5 save slots** — save your current vehicle to a slot
+- Saves persist between game sessions (stored in `KBCheatMenu_Saves.ini`)
+- Press **→** to save current vehicle to a slot
+- Press **Enter** to spawn the saved vehicle
+- Press **←** to clear a slot
 
 ### 🔧 Car Customs
 - **Max Upgrade** — instantly max out engine, transmission, brakes, turbo, armor and all mods
@@ -69,7 +87,7 @@ A feature-rich cheat menu for GTA V Single Player, written in C# using ScriptHoo
 - Full Loop
 - Stunt tubes, dock ramps, biker ramps
 - Barriers and cones
-- Placed 8m in front of player, frozen in place
+- Placed 8m in front of player at ground level, frozen in place
 
 ### ⚙️ Settings
 - Interface Theme: **Green/Orange** | **Blue/Yellow** | **Purple/Green**
@@ -86,7 +104,7 @@ A feature-rich cheat menu for GTA V Single Player, written in C# using ScriptHoo
 | **ScriptHookV** | http://www.dev-c.com/gtav/scripthookv/ |
 | **ScriptHookVDotNet3** (nightly) | https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases |
 
-> ⚠️ Use the **nightly** version of ScriptHookVDotNet3 (v3.6.0-nightly.89 or newer).  
+> ⚠️ Use the **nightly** version of ScriptHookVDotNet3 (v3.6.0-nightly.89 or newer).
 > Stable v3.5.1 and v3.6.0 are broken on newer GTA V versions.
 
 ---
@@ -94,41 +112,36 @@ A feature-rich cheat menu for GTA V Single Player, written in C# using ScriptHoo
 ## Installation
 
 ### Step 1 — Install ScriptHookV
-
 1. Download **ScriptHookV** from http://www.dev-c.com/gtav/scripthookv/
-2. Extract the archive
-3. Copy these files to your **GTA V root folder**:
+2. Copy to your **GTA V root folder**:
 ```
 GTA V\
-├── ScriptHookV.dll       ← copy here
-└── dinput8.dll           ← copy here
+├── ScriptHookV.dll
+└── dinput8.dll
 ```
 
 ### Step 2 — Install ScriptHookVDotNet3 (nightly)
-
 1. Go to https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases
-2. Download the latest release (e.g. `ScriptHookVDotNet-v3.7.0-nightly.93.zip`)
-3. Extract and copy files:
+2. Download the latest release
+3. Copy files:
 ```
 GTA V\
-└── ScriptHookVDotNet3.asi    ← copy here (root folder)
+└── ScriptHookVDotNet3.asi    ← root folder
 
 GTA V\scripts\
-└── ScriptHookVDotNet3.dll    ← copy here (scripts folder)
+└── ScriptHookVDotNet3.dll    ← scripts folder
 ```
 > If the `scripts` folder doesn't exist — **create it manually**.
 
 ### Step 3 — Install KB Cheat Menu
-
 1. Download `KBCheatMenu.dll` from the [Releases](../../releases) page
-2. Copy it to:
+2. Copy to:
 ```
 GTA V\scripts\
-└── KBCheatMenu.dll    ← copy here
+└── KBCheatMenu.dll
 ```
 
 ### Final folder structure
-
 ```
 GTA V\
 ├── GTA5.exe
@@ -137,7 +150,8 @@ GTA V\
 ├── ScriptHookVDotNet3.asi
 └── scripts\
     ├── ScriptHookVDotNet3.dll
-    └── KBCheatMenu.dll
+    ├── KBCheatMenu.dll
+    └── KBCheatMenu_Saves.ini   ← created automatically when you save a vehicle
 ```
 
 ---
@@ -147,12 +161,12 @@ GTA V\
 | Key | Action |
 |---|---|
 | `F7` | Open / Close menu |
-| `↑` `↓` | Navigate sections / items |
+| `↑` `↓` | Navigate (hold for fast scroll) |
 | `Enter` or `Numpad 5` | Confirm / Select |
 | `Backspace` or `Numpad 0` | Back / Close |
-| `←` `→` | Change value (color, theme, wanted level…) |
+| `←` `→` | Change value / Save vehicle to garage slot |
 
-### Fly Mode controls (while active)
+### Fly Mode controls
 | Key | Action |
 |---|---|
 | `W` / `S` | Fly forward / backward |
@@ -172,34 +186,35 @@ GTA V\
 
 **Game crashes on launch**
 - Remove incompatible mods from `scripts\` (e.g. GTACoOp with old SHVDN)
-- Make sure all 3 files (ScriptHookV.dll, .asi, .dll) are the correct versions
 
 **Ramp spawns in the air**
 - Stand on flat ground before spawning
-- The ramp appears 8m in front of you at ground level
 
 **Vehicle mod says "model not found"**
-- Some vehicles require specific DLC — this is normal
-- Just try a different vehicle
+- Some vehicles require specific DLC — just try a different vehicle
 
 ---
 
 ## Changelog
 
+### v2.0
+- Added **Garage** — save and load up to 5 vehicles, persists between sessions
+- Menu now **remembers your last position** when reopened
+- **Fast scroll** — hold ↑↓ arrow keys to scroll quickly through long lists
+- Fixed minor bugs from v1.0
+
 ### v1.0
 - Initial release
 - 150+ vehicles across 14 categories
-- Fly mode, NoClip, God Mode, Infinite Ammo
+- Fly Mode, NoClip, God Mode, Infinite Ammo
 - Car Customs with Max Upgrade and color picker
 - Vehicle Settings with Rainbow Colors and Infinite Nitro
 - Ramp Spawner with 20+ objects
-- 3 color themes (Green/Orange, Blue/Yellow, Purple/Green)
-- UA / EN language support
-- Scroll system for long lists
+- 3 color themes, UA/EN language
 
 ---
 
 ## License
 
-For **single player use only**.  
+For **single player use only**.
 Do not use in GTA Online — you risk a ban.
