@@ -8,9 +8,9 @@ A feature-rich cheat menu for GTA V Single Player, written in C# using ScriptHoo
 
 ## What's New in v3.0 — Big Upgrade
 
-- 🖼️ **Vehicle Preview Panel** — when browsing Car Spawner, a panel appears on the left showing the selected vehicle name, category and icon
-- 💾 **Settings Persistence** — theme and language are saved to `KBCheatMenu_Config.ini` and restored automatically on every game launch
-- 🎨 **Garage Color Fix** — saved vehicles now remember their exact colors (standard + custom RGB), restored perfectly when spawned
+- 🖼️ **Vehicle Preview Panel** — when browsing Car Spawner, a panel appears on the left showing the selected vehicle name, category, and icon
+- 💾 **Settings Persistence** — your selected theme and language are automatically saved to `KBCheatMenu_Config.ini` and restored on every game launch
+- 🏠 **Full Garage Tuning & Color Save (`KBCheatMenu_Saves.ini`)** — saved vehicles now reliably store and restore all customization: standard & custom RGB colors, pearlescent, wheels, turbo, xenon headlights, neon lights & colors, tire smoke, window tint, license plate, liveries, and all visual/performance mods
 
 ---
 
@@ -24,15 +24,15 @@ A feature-rich cheat menu for GTA V Single Player, written in C# using ScriptHoo
 - **Fly Mode** — fly freely as a character (W/S/A/D + Space/Ctrl)
 
 ### 🚗 Car Spawner (150+ vehicles)
-- **Vehicle Preview Panel** — shows vehicle info on left side while browsing
+- **Vehicle Preview Panel** — shows vehicle info on the left side while browsing
 - Supercars, Sports, Classic, Muscle, Offroad, SUVs, ATVs
 - Motorcycles: Sport, Choppers, Dirt, Mopeds
 - Bicycles, Military, Helicopters, Jets, Boats, Submarines
 - Smooth scroll + fast-scroll (hold ↑↓)
 
 ### 🏠 Garage
-- 5 save slots — persistent between game sessions
-- **Full color restoration** — saves and restores exact vehicle colors
+- 5 save slots — persistent between game sessions (`KBCheatMenu_Saves.ini`)
+- **Full tuning & color restoration** — saves and restores exact vehicle colors (standard + custom RGB), mods, neon, xenon, wheels, and plates
 - Press **→** to save, **Enter** to spawn, **←** to clear
 
 ### 🔧 Car Customs
@@ -49,8 +49,8 @@ A feature-rich cheat menu for GTA V Single Player, written in C# using ScriptHoo
 
 ### ⚙️ Settings
 - 3 color themes: Green/Orange · Blue/Yellow · Purple/Green
-- **Saved automatically** — persist between sessions
-- Language: EN / UA — **saved automatically**
+- Language: EN / UA
+- **Auto-saved** to `KBCheatMenu_Config.ini` — persists between game sessions
 
 ---
 
@@ -72,18 +72,6 @@ A feature-rich cheat menu for GTA V Single Player, written in C# using ScriptHoo
 3. Download `KBCheatMenu.dll` from [Releases](../../releases) → copy to `scripts\`
 4. Launch GTA V → press **F7**
 
-```
-GTA V\
-├── ScriptHookV.dll
-├── dinput8.dll
-├── ScriptHookVDotNet3.asi
-└── scripts\
-    ├── ScriptHookVDotNet3.dll
-    ├── KBCheatMenu.dll
-    ├── KBCheatMenu_Saves.ini     ← auto-created
-    └── KBCheatMenu_Config.ini    ← auto-created
-```
-
 ---
 
 ## Controls
@@ -92,9 +80,9 @@ GTA V\
 |---|---|
 | `F7` | Open / Close |
 | `↑` `↓` | Navigate (hold = fast scroll) |
-| `Enter` | Confirm |
+| `Enter` | Confirm / Spawn saved vehicle |
 | `Backspace` | Back / Close |
-| `←` `→` | Change value / Save to garage |
+| `←` `→` | Change value / Save or Clear garage slot |
 
 ---
 
@@ -102,8 +90,8 @@ GTA V\
 
 ### v3.0 — Big Upgrade
 - Vehicle preview panel in Car Spawner
-- Settings persistence (theme + language saved)
-- Garage color save/restore fix
+- Settings persistence (`KBCheatMenu_Config.ini` for theme + language)
+- Fixed and expanded Garage saving (`KBCheatMenu_Saves.ini` with full colors, RGB, neon, xenon, wheels, and all mods)
 
 ### v2.0
 - Garage with 5 save slots
