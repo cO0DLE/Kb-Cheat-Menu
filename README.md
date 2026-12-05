@@ -69,8 +69,10 @@ A feature-rich cheat menu for GTA V Single Player, written in C# using ScriptHoo
 
 1. Install **ScriptHookV** → copy `ScriptHookV.dll` + `dinput8.dll` to GTA V root
 2. Install **SHVDN3 nightly** → copy `.asi` to GTA V root, `.dll` to `scripts\`
-3. Download `KBCheatMenu.dll` from [Releases](../../releases) → copy to `scripts\`
+3. Download `KBCheatMenu.dll` and the `KBCheatMenu_Thumbs` folder from [Releases](../../releases) → copy both to `scripts\`
 4. Launch GTA V → press **F7**
+
+
 
 ---
 
