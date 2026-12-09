@@ -6,11 +6,14 @@ A feature-rich cheat menu for GTA V Single Player, written in C# using ScriptHoo
 
 ---
 
-## What's New in v5.0 — Teleport, Skins & Performance Update
+## What's New in v6.0 Mini — Bodyguards & Smart Convoy Update
 
-- 📍 **Teleport Section** — brand new section: teleport to your map waypoint with automatic ground detection, return to your previous position, or pick from 8 categories of locations across Los Santos and Blaine County
-- 🎭 **Skins Section** — brand new section: change your player model across 8 categories (Story characters, GTA Online, Police & FIB, Military, EMS & Fire, Animals, Special & Monsters, Civilians & Gangs) while keeping your weapons, health, and vehicle seat
-- ⚡ **Performance Optimization** — dynamic tick interval (`25 ms` in idle, `0 ms` only when active), cached window focus checks, fast early-exit for disabled modules, background thumbnail indexing, and automatic sprite texture cleanup to reduce CPU/GPU usage
+- 🛡️ **Bodyguards Section (up to 20 guards)** — brand new section: spawn a custom squad of up to 20 bodyguards across 12 models (SWAT, Marines, Black Ops, FBI, Security, Police, Gangs, Rottweiler, Chop, Alien) with 8 weapon choices
+- 🚙 **Escort Convoy (1–10 vehicles)** — spawn a multi-vehicle escort convoy (Black SUV, Insurgent, FBI SUV, Barrage, Dubsta 6x6, Tailgater, Gang Burrito) that follows behind your car using road navigation, matches your braking speed, and ignores police sirens
+- ⚔️ **Combat Vanguard & Anti-Air** — in gunfights, guards push ahead of you (`+5 m` shield formation) to clear enemies and automatically shoot down hostile or police helicopters within `150 m`
+- 🚘 **Auto-Boarding & Traffic Hijacking** — when you enter a vehicle, nearby guards automatically fill your free passenger seats first, while remaining guards hijack nearby traffic vehicles (pulling civilian drivers out) to form a new escort with green radar blips
+- 🚑 **Dead Driver Replacement & Convoy Repair** — if an escort driver is killed behind the wheel, another guard pulls the body out and takes over driving; repair and wash all escort vehicles anytime with one button
+- 🗺️ **Smart Radar Blips** — orange blips for guards on foot, green blips for escort vehicles, and red markers where guards fall in battle (auto-cleared once you move `150 m` away)
 
 ---
 
@@ -22,6 +25,21 @@ A feature-rich cheat menu for GTA V Single Player, written in C# using ScriptHoo
 - **Never Wanted**, **Set Wanted Level (0–5)**
 - **Heal Player** — full HP + armor
 - **Fly Mode** — fly freely as a character (`W/S/A/D` + `Space/Ctrl`)
+
+### 🛡️ Bodyguards & Convoy (up to 20 guards)
+- **Guard Models (12):** `SWAT`, `Marine`, `Black Ops`, `FBI Agent`, `Security`, `Cop`, `Families`, `Ballas`, `Lost MC`, `Rottweiler`, `Chop`, `Alien`
+- **Weapons (8):** `Carbine`, `Minigun`, `RPG`, `Shotgun`, `Micro SMG`, `Heavy Pistol`, `Bat`, `Unarmed` (animals spawn unarmed)
+- **Squad Limits & Formations:** adjustable guard limit (`1–20`), invincible toggle (`ON`/`OFF`), and 3 group formations (`Loose`, `Circle`, `Line`)
+- **My Car Seating:** choose how many guards (`1–7`) to seat into your own vehicle (`Seat In My Vehicle`), plus automatic passenger seat filling when you enter any car
+- **Escort Convoy (1–10 vehicles):** spawn 1 to 10 black escort vehicles (`Black SUV`, `Insurgent`, `FBI SUV`, `Barrage`, `Dubsta 6x6`, `Tailgater`, `Gang Burrito`) in a spaced column behind you
+- **Smart Combat AI:**
+  - **Assault Vanguard:** guards advance `5 m` ahead of you as a protective shield during foot gunfights and stay with you on foot until you enter a vehicle
+  - **Anti-Air Defense:** guards with heavy weapons or rifles automatically target and shoot down police/hostile helicopters within `150 m`
+  - **Retreat & Pursuit:** getting into your car and driving away immediately recalls guards into their vehicles to chase after you without panicking from police sirens
+- **Traffic Hijacking:** if you have no escort vehicles (or yours are destroyed) and your car is full, free guards sprint to nearby cars (`95 m` radius), pull out the driver, and commandeer the vehicle into your convoy
+- **Driver Takeover & Repair:** if an escort driver dies behind the wheel, another guard pulls the body out and takes the wheel; use **Repair Escort Cars** to instantly fix, wash, and flip all convoy vehicles
+- **Radar Blips:** orange blips for guards on foot, green blips for active escort vehicles, and temporary red markers at casualty locations (disappear after `150 m`)
+- **Teleport & Cleanup:** teleport all guards to your position or delete the entire squad and convoy at once
 
 ### 🎭 Skins (100+ models)
 - **Default Skin (Reset)** — restores Michael, Franklin, or Trevor
@@ -116,6 +134,13 @@ A feature-rich cheat menu for GTA V Single Player, written in C# using ScriptHoo
 
 ## Changelog
 
+### v6.0 Mini — Bodyguards & Smart Convoy Update
+- Added **Bodyguards** section: spawn up to 20 guards (12 models, 8 weapons), invincibility toggle, 3 formations, teleport, and cleanup
+- Added **Escort Convoy** system (`1–10` vehicles across 7 models) with road-following AI, braking speed sync, dead-driver replacement, and one-click convoy repair
+- Added **Combat Vanguard & Anti-Air**: guards push `5 m` ahead during gunfights and shoot down hostile/police helicopters within `150 m`
+- Added automatic passenger seat filling in your car and **traffic hijacking** when extra guards need transport
+- Added radar blips: orange for guards on foot, green for escort vehicles, and auto-expiring red casualty markers (`150 m` range)
+
 ### v5.0 — Teleport, Skins & Performance Update
 - Added **Teleport** section with Waypoint teleport (multi-height ground scan), Previous Position return, and 8 location categories
 - Added **Skins** section with 8 categories (Story, Online, Police, Military, EMS, Animals, Special, Civilians), state/weapon preservation, and vehicle safety checks
@@ -124,23 +149,3 @@ A feature-rich cheat menu for GTA V Single Player, written in C# using ScriptHoo
 ### v4.0 — Time & Weapons Update
 - Added **Time Settings** section: hour, minutes, freeze time, 6 time speeds, real-time sync, 13 weather types, and quick presets (`06:00` / `12:00` / `18:00` / `00:00`)
 - Added **Weapons** section: give all weapons, give selected weapon, parachute, refill ammo, remove all weapons
-- Added special bullet types: explosive, fire, and explosive + fire
-- Added Infinite Ammo and No Reload toggles that also work for newly given weapons
-- Custom time-speed system (works without relying on the native game-minute setting)
-
-### v3.0 — Big Upgrade
-- Vehicle preview panel in Car Spawner
-- Settings persistence (`KBCheatMenu_Config.ini` for theme + language)
-- Fixed and expanded Garage saving (`KBCheatMenu_Saves.ini` with full colors, RGB, neon, xenon, wheels, and all mods)
-
-### v2.0
-- Garage with 5 save slots
-- Menu position memory
-- Fast scroll
-
-### v1.0
-- Initial release
-
----
-
-⚠️ **Single Player only. Do not use in GTA Online.**
