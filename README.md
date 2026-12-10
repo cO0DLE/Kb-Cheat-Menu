@@ -1,11 +1,12 @@
+
 KB Cheat Menu — GTA V Mod (v7.0 Mini)
 
-A feature-rich cheat menu for GTA V Single Player, written in C# using ScriptHookVDotNet3.
+A feature-rich, lightweight cheat menu for GTA V Single Player, written in C# using ScriptHookVDotNet3.
 ⚠️ Single Player only. Never use in GTA Online.
 
 What's New in v7.0 Mini — FreeCam Update
 
-• 🎥 FreeCam (Free Camera Mode) — detach the camera from your character and fly freely anywhere across Los Santos and Blaine County with full world streaming (SET_FOCUS_POS_AND_VEL), smooth FPS-independent inertia, and ground-snapped teleportation (Enter / F).
+• 🎥 FreeCam (Free Camera Mode) — detach the camera from your character and fly freely anywhere across Los Santos and Blaine County with live world streaming (SET_FOCUS_POS_AND_VEL), smooth FPS-independent inertia, and ground-snapped teleportation (Enter / F).
 • ⚡ Instant Hotkey (F6) — toggle FreeCam on or off anytime directly during gameplay without opening the menu, or activate it inside the Teleport section.
 • 🔒 Safe Entity Freeze & Restore — freezes your character or current vehicle in place while flying, supports gamepad and mouse controls, and cleanly restores the default camera on exit (F6 / Backspace / Esc) or script reload.
 • 🛠️ Bodyguards & Convoy AI Refinements — improved off-road & direct pursuit driving flags (IgnoreRoads + TakeShortestPath), smoother braking without bumper collisions, auto-reverse when stuck on obstacles, and accurate 2-seater passenger detection.
