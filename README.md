@@ -1,4 +1,4 @@
-# KB Cheat Menu — GTA V Mod (v7.0 Mini)
+# KB Cheat Menu — GTA V Mod (v8.0)
 
 A feature-rich, lightweight cheat menu for **GTA V Single Player**, written in C# using **ScriptHookVDotNet3**.
 
@@ -6,16 +6,28 @@ A feature-rich, lightweight cheat menu for **GTA V Single Player**, written in C
 
 ---
 
-## What's New in v7.0 Mini — FreeCam Update
+## What's New in v8.0 — World Control Update
 
-* **🎥 FreeCam (Free Camera Mode)** — detach the camera from your character and fly freely anywhere across Los Santos and Blaine County with live world streaming (`SET_FOCUS_POS_AND_VEL`), smooth FPS-independent inertia, and ground-snapped teleportation (`Enter` / `F`).
-* **⚡ Instant Hotkey (`F6`)** — toggle FreeCam on or off anytime directly during gameplay without opening the menu, or activate it inside the **Teleport** section.
-* **🔒 Safe Entity Freeze & Restore** — freezes your character or current vehicle in place while flying, supports gamepad and mouse controls, and cleanly restores the default camera on exit (`F6` / `Backspace` / `Esc`) or script reload.
-* **🛠️ Bodyguards & Convoy AI Refinements** — improved off-road & direct pursuit driving flags (`IgnoreRoads` + `TakeShortestPath`), smoother braking without bumper collisions, auto-reverse when stuck on obstacles, and accurate 2-seater passenger detection.
+* **🌍 New World Section (`Світ / World`)** — complete real-time control over weather, city population, gravity, slow motion, and area cleanup directly from the menu.
+* **🌤️ Instant Weather Switcher** — cycle through 8 weather presets (*Extra Sunny, Clear, Clouds, Rain, Thunder, Snow, Halloween, Foggy*) with instant application and automatic weather persistence cleanup (`CLEAR_WEATHER_TYPE_PERSIST`) on script unload.
+* **🚗 Precision Traffic & Ped Density** — adjust vehicle and pedestrian/scenario spawn multipliers from `0%` to `100%` in exact `20%` steps without floating-point drift.
+* **🔥 World Chaos & Physics Modifiers** — toggle **Riot Mode**, city-wide **Blackout** (all artificial lights off), **Moon Gravity**, and multi-stage **Slow Motion** (`OFF`, `75%`, `50%`, `25%`) with automatic time-scale reset if the player dies.
+* **🧹 Smart Clear Area (`100 m` Radius)** — one-click removal of nearby vehicles and NPCs while automatically protecting your current vehicle, attached trailers, mission/persistent entities, and active bodyguards.
+* **⚡ Zero-Overhead Tick Optimization** — `NeedsEveryFrame` ensures per-frame natives only run when density, gravity, or slow-motion modifiers are actively altered, keeping idle performance at zero cost.
 
 ---
 
 ## Features
+
+### 🌍 World (New in v8.0)
+* **Weather:** Instant switching between 8 presets (`Extra Sunny` → `Foggy`) using `←/→` or `Enter`.
+* **Traffic Density (`0% – 100%`):** Scales both regular and random vehicle density multipliers in `20%` increments.
+* **Ped Density (`0% – 100%`):** Scales ambient pedestrians as well as indoor and outdoor scenario NPCs in `20%` increments.
+* **Riot Mode (`ON/OFF`):** Turns Los Santos into an all-out street riot and preserves the state across mission/game resets.
+* **Blackout (`ON/OFF`):** Cuts all artificial city and street lighting across the map.
+* **Moon Gravity (`ON/OFF`):** Lowers world gravity to lunar levels for high jumps and floaty vehicle physics.
+* **Slow Motion (`OFF / 75% / 50% / 25%`):** Slows down game time for cinematic action; automatically resets to `100%` upon player death so the wasted screen doesn't drag.
+* **Clear Area (`[Enter]`):** Deletes nearby non-persistent vehicles and NPCs within a `100 m` radius and displays a ticker summary of cleared entities, safely skipping your vehicle, trailer, mission NPCs, and squad members.
 
 ### 🎥 FreeCam (in Teleport Section)
 * **Quick Toggle:** Press **`F6`** anywhere in-game or select **FreeCam (`ON/OFF`)** inside the **Teleport** menu.
@@ -109,7 +121,7 @@ A feature-rich, lightweight cheat menu for **GTA V Single Player**, written in C
 
 | Software | Download |
 | :--- | :--- |
-| **ScriptHookV** | [https://dev-c.com](http://dev-c.com) |
+| **ScriptHookV** | [http://dev-c.com](http://dev-c.com) |
 | **ScriptHookVDotNet3 nightly** | [https://github.com](https://github.com) |
 
 > Use the **nightly build** (`v3.7.0-nightly` or newer) — stable `v3.5.1`/`v3.6.0` are outdated on newer GTA V versions.
@@ -120,8 +132,8 @@ A feature-rich, lightweight cheat menu for **GTA V Single Player**, written in C
 
 1. Install **ScriptHookV** → copy `ScriptHookV.dll` + `dinput8.dll` to your GTA V root folder.
 2. Install **SHVDN3 nightly** → copy `.asi` files to your GTA V root folder and `.dll` files to `scripts\`.
-3. Download `KBCheatMenu.dll` and the `KBCheatMenu_Thumbs` folder from **Releases** → copy both to `scripts\`.
-4. Launch GTA V → press **`F7`** to open the menu or **`F6`** for FreeCam.
+3. Download `KBCheatMenu.dll` and the `KBCheatMenu_Thumbs` folder from **Releases** and place both inside your GTA V `scripts\` folder.
+4. Launch GTA V Story Mode and press **`F7`** to open the menu.
 
 ---
 
@@ -134,7 +146,7 @@ A feature-rich, lightweight cheat menu for **GTA V Single Player**, written in C
 | **`F7`** | Open / Close Menu |
 | **`F6`** | Toggle FreeCam (`ON` / `OFF`) |
 | **`↑` `↓`** / **`Num 8` `2`** | Navigate (hold = fast scroll) |
-| **`Enter`** / **`Num 5`** | Confirm / Spawn / Teleport / Change Skin |
+| **`Enter`** / **`Num 5`** | Confirm / Spawn / Teleport / Change Skin / Clear Area |
 | **`Backspace`** / **`Num 0`** | Back / Close |
 | **`←` `→`** / **`Num 4` `6`** | Change value / Category / Save or Clear garage slot |
 
@@ -155,6 +167,13 @@ A feature-rich, lightweight cheat menu for **GTA V Single Player**, written in C
 ---
 
 ## Changelog
+
+### v8.0 — World Control Update
+* Added **World (`Світ / World`)** section with instant switching between 8 weather presets (*Extra Sunny, Clear, Clouds, Rain, Thunder, Snow, Halloween, Foggy*) and automatic weather persistence cleanup (`CLEAR_WEATHER_TYPE_PERSIST`) on unload.
+* Added precision **Traffic Density** and **Ped Density** controls (`0%` to `100%` in `20%` steps) affecting vehicles, ambient pedestrians, and indoor/outdoor scenario NPCs.
+* Added **Riot Mode**, **Blackout** (city-wide artificial lights off), **Moon Gravity**, and multi-stage **Slow Motion** (`OFF`, `75%`, `50%`, `25%`) with automatic time-scale reset on player death.
+* Added **Clear Area** (`100 m` radius) with safe protection for your current vehicle, attached trailer, mission/persistent entities, and active bodyguards.
+* Added `NeedsEveryFrame` tick optimization so per-frame world natives consume zero overhead when idle.
 
 ### v7.0 Mini — FreeCam Update
 * Added **FreeCam** mode in the **Teleport** section and instant **`F6`** hotkey toggle with smooth FPS-independent camera flight, live world streaming (`SET_FOCUS_POS_AND_VEL`), entity freezing, speed controls (`Shift`/`Ctrl`/Mouse Wheel), and ground-snapped teleportation (`Enter`/`F`).
