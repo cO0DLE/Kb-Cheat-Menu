@@ -132,7 +132,7 @@ A feature-rich, lightweight cheat menu for **GTA V Single Player**, written in C
 
 1. Install **ScriptHookV** → copy `ScriptHookV.dll` + `dinput8.dll` to your GTA V root folder.
 2. Install **SHVDN3 nightly** → copy `.asi` files to your GTA V root folder and `.dll` files to `scripts\`.
-3. Download `KBCheatMenu.dll` and the `KBCheatMenu_Thumbs` folder from **Releases** and place both inside your GTA V `scripts\` folder.
+3. Download `KBInstaller`
 4. Launch GTA V Story Mode and press **`F7`** to open the menu.
 
 ---
